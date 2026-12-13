@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Dashboard</h1>
+
+<div class="cards">
+  <div class="card"><span>Employees</span><strong>{{ kpi.total }}</strong></div>
+  <div class="card"><span>Total payroll</span><strong>{{ kpi.payroll|money }}</strong></div>
+  <div class="card"><span>Average salary</span><strong>{{ kpi.avg_salary|money }}</strong></div>
+  <div class="card"><span>Highest salary</span><strong>{{ kpi.top_salary|money }}</strong></div>
+</div>
+<details class="sql"><summary>View SQL for the cards</summary><pre>{{ kpi_sql.strip() }}</pre></details>
+
+{% for sec in sections %}
+<section class="panel">
+  <h2>{{ sec.title }}</h2>
+  <p class="note">{{ sec.note }}</p>
+  <div class="scroll">
+  <table>
+    <thead><tr>
+      {% for key, label, fmt in sec.columns %}<th>{{ label }}</th>{% endfor %}
+      {% if sec.bar %}<th></th>{% endif %}
+    </tr></thead>
+    <tbody>
+      {% for row in sec.rows %}
+      <tr>
+        {% for key, label, fmt in sec.columns %}
+          <td>{% if fmt == 'money' %}{{ row[key]|money }}{% else %}{{ row[key] }}{% endif %}</td>
+        {% endfor %}
+        {% if sec.bar %}
+          <td class="barcell"><div class="bar" style="width: {{ (row[sec.bar] / sec.bar_max * 100)|round|int }}%"></div></td>
+        {% endif %}
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+  </div>
+  <details class="sql"><summary>View SQL</summary><pre>{{ sec.sql }}</pre></details>
+</section>
+{% endfor %}
+{% endblock %}

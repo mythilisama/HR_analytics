@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Audit log</h1>
+<p class="note">Filled automatically by SQL triggers whenever an employee is hired, removed or has a salary change.</p>
+<div class="scroll">
+<table>
+  <thead><tr><th>When</th><th>Employee</th><th>Action</th><th>Details</th></tr></thead>
+  <tbody>
+  {% for r in rows %}
+    <tr><td>{{ r.logged_at }}</td><td>{{ r.employee_name }}</td><td><span class="tag">{{ r.action }}</span></td><td>{{ r.details }}</td></tr>
+  {% else %}
+    <tr><td colspan="4" class="empty">No activity yet. Add, edit or delete an employee.</td></tr>
+  {% endfor %}
+  </tbody>
+</table>
+</div>
+{% endblock %}
